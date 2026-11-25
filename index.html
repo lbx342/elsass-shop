@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elsass Shop · Christmas Shop</title>
+<meta name="description" content="La petite boutique de Noël de votre logement à Strasbourg : douceurs, jus et vins d'Alsace.">
+<meta name="theme-color" content="#a3142c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥨</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#a3142c; --red-dark:#7d0e21; --red-soft:#fbe9ec;
+    --cream:#fbf7f1; --card:#ffffff; --ink:#2a1d1a; --muted:#6f625d; --line:#eadfd6;
+    --green:#1f5b3d;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;padding-bottom:110px}
+  img{max-width:100%;display:block}
+  button{font:inherit;cursor:pointer}
+
+  /* Header */
+  header{background:var(--red);color:#fff;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;inset:auto 0 0 0;height:18px;
+    background:radial-gradient(circle at 10px -2px, transparent 11px, var(--cream) 12px) repeat-x;background-size:20px 18px}
+  .top{max-width:1100px;margin:0 auto;padding:14px 16px 0;display:flex;justify-content:space-between;align-items:center}
+  .lang{display:flex;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
+  .lang button{border:0;background:transparent;color:#fff;padding:6px 12px;border-radius:999px;font-weight:600;font-size:14px}
+  .lang button[aria-pressed=true]{background:#fff;color:var(--red)}
+  .tag{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.9}
+  .hero{max-width:1100px;margin:0 auto;padding:20px 16px 46px;text-align:center}
+  .logo{font-family:Pacifico,cursive;font-size:clamp(44px,10vw,76px);line-height:1.1;margin:0}
+  .logo span{color:#ffd9de}
+  .hero p{max-width:560px;margin:10px auto 0;font-size:17px;opacity:.95}
+  .snow{position:absolute;inset:0;pointer-events:none;opacity:.25;
+    background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#fff 1px,transparent 1.5px);
+    background-size:60px 60px,37px 37px;background-position:0 0,18px 22px}
+
+  main{max-width:1100px;margin:0 auto;padding:8px 16px}
+
+  /* How it works */
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 8px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;gap:12px;align-items:flex-start}
+  .step b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:15px}
+  .step p{margin:0;font-size:14.5px;color:var(--muted)} .step strong{color:var(--ink);display:block;font-size:15px}
+
+  /* Filters */
+  .filters{position:sticky;top:0;z-index:5;background:var(--cream);padding:12px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px}
+  .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  h2{font-family:Fraunces,serif;font-weight:800;font-size:26px;margin:22px 0 12px;display:flex;align-items:center;gap:10px}
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* Products */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .p .ph{background:linear-gradient(#fff,#f4efe9);aspect-ratio:4/5;display:grid;place-items:center;padding:10px;position:relative}
+  .p .ph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+  .badge{position:absolute;top:10px;left:10px;background:var(--green);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.04em}
+  .badge.age{background:var(--ink)}
+  .p .bd{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .brand{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--red);font-weight:700}
+  .p h3{font-family:Fraunces,serif;font-size:19px;line-height:1.2;margin:0}
+  .size{color:var(--muted);font-size:13.5px;font-weight:500}
+  .desc{font-size:14px;color:var(--muted);margin:0}
+  .origin{font-size:12.5px;color:var(--muted)}
+  .buy{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .price{font-family:Fraunces,serif;font-weight:800;font-size:24px;color:var(--red)}
+  .add{border:0;background:var(--red);color:#fff;font-weight:700;padding:10px 16px;border-radius:12px;min-height:44px}
+  .add:active{transform:scale(.97)}
+  .qty{display:flex;align-items:center;background:var(--red-soft);border-radius:12px;overflow:hidden}
+  .qty button{border:0;background:transparent;width:42px;height:44px;font-size:22px;color:var(--red);font-weight:700}
+  .qty span{min-width:26px;text-align:center;font-weight:700}
+
+  /* Pay section */
+  .pay{margin:34px 0 10px;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+  .pay .txt{padding:26px}
+  .pay h2{margin-top:0}
+  .pay ol{padding-left:20px;margin:0} .pay li{margin:6px 0}
+  .pay img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  .note{font-size:13px;color:var(--muted);margin-top:14px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 16px}
+
+  /* Cart bar */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(120%);transition:transform .25s}
+  .bar.show{transform:none}
+  .bar .in{max-width:700px;margin:0 auto;background:var(--ink);color:#fff;border-radius:18px;padding:10px 10px 10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .bar .tot{font-family:Fraunces,serif;font-size:22px;font-weight:800}
+  .bar small{display:block;opacity:.75;font-size:12.5px}
+  .bar button{border:0;background:#fff;color:var(--ink);font-weight:700;padding:12px 18px;border-radius:12px}
+
+  /* Drawer */
+  dialog{border:0;padding:0;border-radius:22px 22px 0 0;width:100%;max-width:640px;margin:auto auto 0;max-height:88vh;background:#fff;color:var(--ink)}
+  dialog::backdrop{background:rgba(30,15,15,.5)}
+  .dh{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 8px}
+  .dh h3{font-family:Fraunces,serif;margin:0;font-size:22px}
+  .x{border:0;background:var(--red-soft);color:var(--red);width:38px;height:38px;border-radius:50%;font-size:20px}
+  .lines{padding:0 18px;overflow:auto}
+  .line{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .line img{width:44px;height:56px;object-fit:contain}
+  .line .n{flex:1;font-weight:600;font-size:14.5px}
+  .line .n small{display:block;color:var(--muted);font-weight:400}
+  .line .s{font-weight:700;min-width:62px;text-align:right}
+  .dsum{padding:16px 18px calc(18px + env(safe-area-inset-bottom));background:var(--cream)}
+  .big{display:flex;justify-content:space-between;align-items:baseline;font-family:Fraunces,serif;font-weight:800;font-size:28px}
+  .big span:last-child{color:var(--red)}
+  .instr{background:#fff;border:1px dashed var(--red);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14.5px}
+  .done{width:100%;border:0;background:var(--red);color:#fff;font-weight:700;padding:15px;border-radius:14px;font-size:16px}
+  .thanks{text-align:center;padding:30px 20px calc(30px + env(safe-area-inset-bottom))}
+  .thanks .logo{color:var(--red);font-size:44px}
+
+  @media (max-width:760px){
+    .how{grid-template-columns:1fr}
+    .pay{grid-template-columns:1fr}
+    .pay img{max-height:320px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .p .bd{padding:11px}
+    .p h3{font-size:16.5px}
+    .desc{display:none}
+    .price{font-size:20px}
+    .buy{flex-direction:column;align-items:stretch;gap:6px}
+    .buy > span:last-child > *{width:100%}
+    .add{padding:10px 12px;font-size:14px}
+    .qty{justify-content:space-between}
+    .qty button{width:44px}
+    .how{gap:8px}
+    .step{padding:10px 12px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="snow"></div>
+  <div class="top">
+    <span class="tag">Christmas Shop · Strasbourg</span>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button data-lang="fr" aria-pressed="true">FR</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <div class="hero">
+    <h1 class="logo">Elsass <span>Shop</span> 🥨</h1>
+    <p data-i18n="heroText"></p>
+  </div>
+</header>
+
+<main>
+  <section class="how" aria-label="Comment ça marche">
+    <div class="step"><b>1</b><p><strong data-i18n="s1t"></strong><span data-i18n="s1"></span></p></div>
+    <div class="step"><b>2</b><p><strong data-i18n="s2t"></strong><span data-i18n="s2"></span></p></div>
+    <div class="step"><b>3</b><p><strong data-i18n="s3t"></strong><span data-i18n="s3"></span></p></div>
+  </section>
+
+  <nav class="filters" id="filters" aria-label="Catégories"></nav>
+  <div id="catalog"></div>
+
+  <section class="pay" id="pay">
+    <div class="txt">
+      <h2 data-i18n="payTitle"></h2>
+      <ol>
+        <li data-i18n="pay1"></li>
+        <li data-i18n="pay2"></li>
+        <li data-i18n="pay3"></li>
+      </ol>
+      <p class="note" data-i18n="ageNote"></p>
+    </div>
+    <img src="img/tirelire.jpg" alt="Tirelire Elsass Shop" loading="lazy">
+  </section>
+</main>
+
+<footer>
+  <div data-i18n="footer"></div>
+  <div style="margin-top:6px">Elsass Shop · Strasbourg ❤</div>
+</footer>
+
+<div class="bar" id="bar">
+  <div class="in">
+    <div><span class="tot" id="barTotal">0,00 €</span><small id="barCount"></small></div>
+    <button id="openCart" data-i18n="seeCart"></button>
+  </div>
+</div>
+
+<dialog id="cart" aria-labelledby="cartTitle">
+  <div id="cartBody"></div>
+</dialog>
+
+<script>
+const PRODUCTS = [
+  {id:1, cat:"sweet", img:"p01.jpg", price:5, brand:"Boehli",
+   fr:{n:"Mini Bretzels", s:"Biscuits salés · 100 g", d:"Les authentiques mini bretzels d'Alsace, croustillants et légèrement salés, parfaits pour l'apéritif.", o:"Gundershoffen (67)"},
+   en:{n:"Mini Pretzels", s:"Salted crackers · 100 g", d:"Authentic Alsatian mini pretzels, crunchy and lightly salted — perfect for aperitif time.", o:"Gundershoffen (67)"}},
+  {id:2, cat:"sweet", img:"p02.jpg", price:8, brand:"Boehli",
+   fr:{n:"Bretzels au chocolat noir", s:"100 g", d:"De savoureux bretzels d'Alsace, croustillants, enrobés d'un délicieux chocolat noir.", o:"Gundershoffen (67)"},
+   en:{n:"Dark Chocolate Pretzels", s:"100 g", d:"Crunchy Alsatian pretzels coated in delicious dark chocolate.", o:"Gundershoffen (67)"}},
+  {id:3, cat:"sweet", img:"p03.jpg", price:15, brand:"Boulangerie JK",
+   fr:{n:"Bredele de Noël", s:"200 g", d:"Un assortiment de délicieux bredele alsaciens, selon la recette artisanale de la Boulangerie JK.", o:"Val de Moder (67)"},
+   en:{n:"Christmas Bredele", s:"200 g", d:"An assortment of traditional Alsatian Christmas cookies, handmade by Boulangerie JK.", o:"Val de Moder (67)"}},
+  {id:4, cat:"sweet", img:"p04.jpg", price:10, brand:"Les Saveurs de Line",
+   fr:{n:"Confiture de Noël", s:"Artisanale · 200 g", d:"Une délicieuse confiture de Noël aux pommes, raisins secs et épices de Noël, préparée artisanalement.", o:"Ingwiller (67)"},
+   en:{n:"Christmas Jam", s:"Handmade · 200 g", d:"A delicious Christmas jam with apples, raisins and Christmas spices, handmade locally.", o:"Ingwiller (67)"}},
+  {id:5, cat:"sweet", img:"p05.jpg", price:6, brand:"Nutella®",
+   fr:{n:"Nutella", s:"Pâte à tartiner · 220 g", d:"La célèbre pâte à tartiner onctueuse, aux noisettes et au cacao.", o:""},
+   en:{n:"Nutella", s:"Hazelnut spread · 220 g", d:"The famous creamy hazelnut and cocoa spread.", o:""}},
+  {id:6, cat:"drinks", img:"p06.jpg", price:2, brand:"Carola",
+   fr:{n:"Carola Verte", s:"Eau finement pétillante · 1 L", d:"Une eau de source alsacienne aux fines bulles et à la pétillance légère, idéale pour accompagner les repas.", o:"Ribeauvillé (68)"},
+   en:{n:"Carola Verte", s:"Lightly sparkling water · 1 L", d:"Alsatian spring water with fine, light bubbles — ideal with meals.", o:"Ribeauvillé (68)"}},
+  {id:7, cat:"drinks", img:"p07.jpg", price:5, brand:"Sautter",
+   fr:{n:"Jus local Sautter", s:"Pomme, raisin ou pomme‑cerise · 1 L", d:"Jus de fruits alsacien, simplement pressé puis pasteurisé, pour préserver tout son goût authentique.", o:"Alsace"},
+   en:{n:"Sautter Local Juice", s:"Apple, grape or apple‑cherry · 1 L", d:"Alsatian fruit juice, simply pressed and pasteurised to keep its authentic taste.", o:"Alsace"}},
+  {id:8, cat:"drinks", img:"p08.jpg", price:5, brand:"Bio", bio:true,
+   fr:{n:"Jus de fruits Bio", s:"Orange ou multifruit · 1 L", d:"Jus de fruits biologiques, sans conservateur ni colorant.", o:"Alsace"},
+   en:{n:"Organic Fruit Juice", s:"Orange or multifruit · 1 L", d:"Organic fruit juices with no preservatives or colourings.", o:"Alsace"}},
+  {id:9, cat:"drinks", img:"p09.jpg", price:6, brand:"Coca‑Cola",
+   fr:{n:"Coca‑Cola Goût Original", s:"0,75 L", d:"La boisson iconique et rafraîchissante, à partager en toute convivialité.", o:""},
+   en:{n:"Coca‑Cola Original", s:"0.75 L", d:"The iconic refreshing soft drink, made for sharing.", o:""}},
+  {id:10, cat:"drinks", img:"p10.jpg", price:8, brand:"Licorne", alc:true,
+   fr:{n:"Bière de Noël Licorne", s:"75 cl · 5,8 % vol.", d:"Bière de saison ambrée, au caractère doux et généreux, aux notes caramélisées et légèrement épicées.", o:"Saverne (67)"},
+   en:{n:"Licorne Christmas Beer", s:"75 cl · 5.8% ABV", d:"Amber seasonal beer, smooth and generous, with caramel and gently spiced notes.", o:"Saverne (67)"}},
+  {id:11, cat:"wine", img:"p11.jpg", price:20, brand:"Cave Becht", alc:true,
+   fr:{n:"Crémant d'Alsace", s:"Vin pétillant · 37,5 cl", d:"Un Crémant d'Alsace raffiné, à la bulle fine et élégante, élaboré par la cave Becht.", o:"Dorlisheim (67)"},
+   en:{n:"Crémant d'Alsace", s:"Sparkling wine · 37.5 cl", d:"A refined Crémant d'Alsace with fine, elegant bubbles, from the Becht winery.", o:"Dorlisheim (67)"}},
+  {id:12, cat:"wine", img:"p12.jpg", price:28, brand:"Cave Becht", alc:true,
+   fr:{n:"Crémant d'Alsace", s:"Vin pétillant · 75 cl", d:"Un Crémant d'Alsace raffiné, à la bulle fine et élégante, élaboré par la cave Becht.", o:"Dorlisheim (67)"},
+   en:{n:"Crémant d'Alsace", s:"Sparkling wine · 75 cl", d:"A refined Crémant d'Alsace with fine, elegant bubbles, from the Becht winery.", o:"Dorlisheim (67)"}},
+  {id:13, cat:"wine", img:"p13.jpg", price:25, brand:"Cave Becht", alc:true,
+   fr:{n:"Gewurztraminer", s:"Vin blanc doux · 75 cl", d:"Vin blanc aromatique et gourmand, aux notes intenses de litchi, de rose et d'épices.", o:"Dorlisheim (67)"},
+   en:{n:"Gewurztraminer", s:"Sweet white wine · 75 cl", d:"Aromatic, indulgent white wine with intense notes of lychee, rose and spice.", o:"Dorlisheim (67)"}},
+  {id:14, cat:"wine", img:"p14.jpg", price:30, brand:"Cave Becht", alc:true,
+   fr:{n:"Pinot Noir", s:"Vin rouge d'Alsace · 75 cl", d:"Un Pinot Noir élégant et fruité, aux arômes de cerise et de fruits rouges, avec une belle souplesse en bouche.", o:"Dorlisheim (67)"},
+   en:{n:"Pinot Noir", s:"Alsace red wine · 75 cl", d:"An elegant, fruity Pinot Noir with cherry and red-berry aromas and a smooth finish.", o:"Dorlisheim (67)"}},
+];
+
+const T = {
+  fr:{heroText:"Bienvenue ! Servez‑vous dans notre petite boutique de Noël : douceurs, jus et vins d'Alsace, sélectionnés chez des producteurs locaux.",
+      s1t:"Choisissez", s1:"Ajoutez ce que vous prenez à votre panier.",
+      s2t:"Calculez", s2:"Le total s'affiche automatiquement.",
+      s3t:"Réglez", s3:"Déposez l'argent et les étiquettes dans la tirelire.",
+      all:"Tout", sweet:"Gourmandises", drinks:"Boissons", wine:"Vins d'Alsace",
+      add:"Ajouter", seeCart:"Voir mon panier", items:n=>n+(n>1?" articles":" article"),
+      cartTitle:"Mon panier", total:"Total", empty:"Votre panier est vide.",
+      instr:"💶 Déposez <b>{t}</b> en espèces ainsi que <b>les étiquettes</b> des produits dans la <b>tirelire</b>. Merci !",
+      done:"C'est payé ✓", thanks:"Merci !", thanksText:"Merci pour votre visite et votre soutien à l'Elsass Shop. Joyeuses fêtes et bon séjour à Strasbourg !",
+      close:"Fermer",
+      payTitle:"Comment régler ?", pay1:"Ajoutez vos articles au panier pour connaître le total.", pay2:"Mettez l'argent et les étiquettes correspondantes dans la tirelire de pourboire.", pay3:"C'est tout ! Merci pour votre confiance 🎄",
+      ageNote:"L'abus d'alcool est dangereux pour la santé, à consommer avec modération. Vente d'alcool interdite aux moins de 18 ans.",
+      footer:"Produits sélectionnés chez des artisans et producteurs alsaciens.", origin:"Origine", bio:"BIO", age:"18+"},
+  en:{heroText:"Welcome! Help yourself to our little Christmas shop: treats, juices and Alsace wines from local producers.",
+      s1t:"Choose", s1:"Add what you take to your basket.",
+      s2t:"Count", s2:"The total is calculated for you.",
+      s3t:"Pay", s3:"Put the money and the labels in the tip jar.",
+      all:"All", sweet:"Treats", drinks:"Drinks", wine:"Alsace Wines",
+      add:"Add", seeCart:"View basket", items:n=>n+(n>1?" items":" item"),
+      cartTitle:"My basket", total:"Total", empty:"Your basket is empty.",
+      instr:"💶 Please put <b>{t}</b> in cash and <b>the product labels</b> in the <b>tip jar</b>. Thank you!",
+      done:"I've paid ✓", thanks:"Thank you!", thanksText:"Thank you for your visit and for supporting the Elsass Shop. Happy holidays and enjoy Strasbourg!",
+      close:"Close",
+      payTitle:"How to pay?", pay1:"Add your items to the basket to see the total.", pay2:"Put the money and the matching labels in the tip jar.", pay3:"That's it! Thank you for your trust 🎄",
+      ageNote:"Alcohol abuse is dangerous for your health — please drink responsibly. Alcohol is not sold to anyone under 18.",
+      footer:"Products selected from Alsatian artisans and producers.", origin:"Origin", bio:"ORGANIC", age:"18+"}
+};
+
+const store = {
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let lang = store.get("es_lang", (navigator.language||"fr").startsWith("fr") ? "fr" : "en");
+let cart = store.get("es_cart", {});
+let filter = "all";
+const eur = v => new Intl.NumberFormat(lang==="fr"?"fr-FR":"en-GB",{style:"currency",currency:"EUR"}).format(v);
+const t = k => T[lang][k];
+
+function renderStatic(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => el.innerHTML = t(el.dataset.i18n));
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang===lang));
+  document.getElementById("filters").innerHTML = ["all","sweet","drinks","wine"].map(c =>
+    `<button class="chip" data-f="${c}" aria-pressed="${c===filter}">${t(c)}</button>`).join("");
+}
+
+function qtyHtml(p){
+  const q = cart[p.id]||0;
+  return q ? `<div class="qty"><button data-dec="${p.id}" aria-label="-">−</button><span>${q}</span><button data-inc="${p.id}" aria-label="+">+</button></div>`
+           : `<button class="add" data-inc="${p.id}">${t("add")}</button>`;
+}
+
+function renderCatalog(){
+  const cats = filter==="all" ? ["sweet","drinks","wine"] : [filter];
+  document.getElementById("catalog").innerHTML = cats.map(c => `
+    <h2>${t(c)}</h2>
+    <div class="grid">${PRODUCTS.filter(p=>p.cat===c).map(p => { const L=p[lang]; return `
+      <article class="p">
+        <div class="ph">${p.bio?`<span class="badge">${t("bio")}</span>`:""}${p.alc?`<span class="badge age">${t("age")}</span>`:""}
+          <img src="img/${p.img}" alt="${L.n}" loading="lazy"></div>
+        <div class="bd">
+          <div class="brand">${p.brand}</div>
+          <h3>${L.n}</h3>
+          <div class="size">${L.s}</div>
+          <p class="desc">${L.d}</p>
+          ${L.o?`<div class="origin">📍 ${L.o}</div>`:""}
+          <div class="buy"><span class="price">${eur(p.price)}</span><span id="q${p.id}">${qtyHtml(p)}</span></div>
+        </div>
+      </article>`}).join("")}</div>`).join("");
+}
+
+function totals(){
+  let n=0,s=0;
+  for(const [id,q] of Object.entries(cart)){const p=PRODUCTS.find(x=>x.id==id); if(p){n+=q;s+=q*p.price}}
+  return {n,s};
+}
+
+function renderBar(){
+  const {n,s} = totals();
+  document.getElementById("bar").classList.toggle("show", n>0);
+  document.getElementById("barTotal").textContent = eur(s);
+  document.getElementById("barCount").textContent = t("items")(n);
+}
+
+function renderCart(){
+  const {n,s} = totals();
+  const lines = PRODUCTS.filter(p=>cart[p.id]).map(p => `
+    <div class="line"><img src="img/${p.img}" alt="">
+      <div class="n">${p[lang].n}<small>${p[lang].s} · ${eur(p.price)}</small></div>
+      ${qtyHtml(p)}<div class="s">${eur(p.price*cart[p.id])}</div></div>`).join("");
+  document.getElementById("cartBody").innerHTML = `
+    <div class="dh"><h3 id="cartTitle">${t("cartTitle")}</h3><button class="x" data-close aria-label="${t("close")}">×</button></div>
+    <div class="lines">${n?lines:`<p style="color:var(--muted)">${t("empty")}</p>`}</div>
+    ${n?`<div class="dsum">
+      <div class="big"><span>${t("total")}</span><span>${eur(s)}</span></div>
+      <div class="instr">${t("instr").replace("{t}",eur(s))}</div>
+      <button class="done" data-paid>${t("done")}</button></div>`:""}`;
+}
+
+function update(id){
+  store.set("es_cart", cart);
+  const p = PRODUCTS.find(x=>x.id==id);
+  const slot = document.getElementById("q"+id); if(slot && p) slot.innerHTML = qtyHtml(p);
+  renderBar();
+  if(document.getElementById("cart").open) renderCart();
+}
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("button"); if(!el) return;
+  if(el.dataset.inc){cart[el.dataset.inc]=(cart[el.dataset.inc]||0)+1; update(el.dataset.inc)}
+  else if(el.dataset.dec){const id=el.dataset.dec; cart[id]--; if(cart[id]<=0) delete cart[id]; update(id)}
+  else if(el.dataset.lang){lang=el.dataset.lang; store.set("es_lang",lang); renderAll()}
+  else if(el.dataset.f){filter=el.dataset.f; renderStatic(); renderCatalog()}
+  else if(el.id==="openCart"){renderCart(); document.getElementById("cart").showModal()}
+  else if("close" in el.dataset){document.getElementById("cart").close()}
+  else if("paid" in el.dataset){
+    cart={}; store.set("es_cart",cart); renderCatalog(); renderBar();
+    document.getElementById("cartBody").innerHTML = `<div class="thanks"><div class="logo">${t("thanks")}</div><p>${t("thanksText")}</p><button class="done" data-close>${t("close")}</button></div>`;
+  }
+});
+document.getElementById("cart").addEventListener("click", e => { if(e.target.id==="cart") e.target.close() });
+
+function renderAll(){renderStatic(); renderCatalog(); renderBar()}
+renderAll();
+</script>
+</body>
+</html>
