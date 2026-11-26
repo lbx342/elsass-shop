@@ -120,6 +120,9 @@
   .pp{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;width:100%;background:#ffc439;color:#003087;font-weight:800;padding:13px;border-radius:12px;text-decoration:none;font-size:16px}
   .pp:active{transform:scale(.98)}
   .pp small{font-weight:600;color:#003087;opacity:.8}
+  .cashbtn{display:block;width:100%;margin-top:10px;border:2px solid var(--green);background:#eef6f1;color:var(--green);font-weight:800;padding:12px;border-radius:12px;font-size:15px}
+  .ghost{display:block;width:100%;margin-top:8px;border:0;background:transparent;color:var(--muted);font-weight:600;padding:12px;font-size:15px;text-decoration:underline}
+  .paidinfo{margin:8px 0 0;font-size:13.5px;color:var(--green);font-weight:600}
   .done{width:100%;border:0;background:var(--red);color:#fff;font-weight:700;padding:15px;border-radius:14px;font-size:16px}
   .thanks{text-align:center;padding:30px 20px calc(30px + env(safe-area-inset-bottom))}
   .thanks .logo{color:var(--red);font-size:44px}
@@ -191,7 +194,7 @@
 
 <div class="bar" id="bar">
   <div class="in">
-    <div><span class="tot" id="barTotal">0,00 €</span><small id="barCount"></small></div>
+    <div><small data-i18n="balance"></small><span class="tot" id="barTotal">0,00 €</span><small id="barCount"></small></div>
     <button id="openCart" data-i18n="seeCart"></button>
   </div>
 </div>

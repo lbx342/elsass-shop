@@ -61,6 +61,9 @@ const T = {
       add:"Ajouter", seeCart:"Voir mon panier", items:n=>n+(n>1?" articles":" article"),
       cartTitle:"Mon panier", total:"Total", empty:"Votre panier est vide.",
       instr:"💶 Déposez <b>{t}</b> en espèces ainsi que <b>les étiquettes</b> des produits dans la <b>tirelire</b>. Merci !",
+      balance:"Solde à régler", cashBtn:"J'ai payé {t} en espèces", cashConfirm:"Confirmez‑vous avoir déposé {t} et les étiquettes dans la tirelire ?", yesPaid:"Oui, c'est payé ✓", cancel:"Annuler",
+      ppConfirm:"Avez‑vous bien terminé votre paiement PayPal de {t} ?", ppYes:"Oui, paiement envoyé ✓", ppNo:"Non, pas encore",
+      paidMsg:"Paiement de {t} enregistré ({m}).", mCash:"espèces", mPP:"PayPal", alreadyPaid:"Déjà réglé pendant votre séjour : {t}",
       cashT:"💶 En espèces", cash:"Déposez <b>{t}</b> et <b>les étiquettes</b> des produits dans la <b>tirelire</b>.",
       or:"— ou —", ppT:"💳 Par PayPal ou carte bancaire", pp:"Paiement sécurisé sur le site officiel de PayPal. Mettez ensuite <b>les étiquettes</b> dans la tirelire.", ppBtn:"Payer {t} avec PayPal", ppNote:"S'ouvre sur paypal.com",
       done:"C'est payé ✓", thanks:"Merci !", thanksText:"Merci pour votre visite et votre soutien à l'Elsass Shop. Joyeuses fêtes et bon séjour à Strasbourg !",
@@ -76,6 +79,9 @@ const T = {
       add:"Add", seeCart:"View basket", items:n=>n+(n>1?" items":" item"),
       cartTitle:"My basket", total:"Total", empty:"Your basket is empty.",
       instr:"💶 Please put <b>{t}</b> in cash and <b>the product labels</b> in the <b>tip jar</b>. Thank you!",
+      balance:"Balance due", cashBtn:"I paid {t} in cash", cashConfirm:"Do you confirm you put {t} and the labels in the tip jar?", yesPaid:"Yes, paid ✓", cancel:"Cancel",
+      ppConfirm:"Did you complete your PayPal payment of {t}?", ppYes:"Yes, payment sent ✓", ppNo:"Not yet",
+      paidMsg:"Payment of {t} recorded ({m}).", mCash:"cash", mPP:"PayPal", alreadyPaid:"Already paid during your stay: {t}",
       cashT:"💶 Cash", cash:"Put <b>{t}</b> and <b>the product labels</b> in the <b>tip jar</b>.",
       or:"— or —", ppT:"💳 PayPal or bank card", pp:"Secure payment on the official PayPal website. Then put <b>the labels</b> in the tip jar.", ppBtn:"Pay {t} with PayPal", ppNote:"Opens paypal.com",
       done:"I've paid ✓", thanks:"Thank you!", thanksText:"Thank you for your visit and for supporting the Elsass Shop. Happy holidays and enjoy Strasbourg!",
@@ -146,25 +152,72 @@ function renderBar(){
   document.getElementById("barCount").textContent = t("items")(n);
 }
 
+let pending = store.get("es_pending", null);   // paiement PayPal lancé mais pas encore confirmé
+let history = store.get("es_paid", []);        // paiements déjà réglés pendant le séjour
+if(!Array.isArray(history)) history = [];
+
+function paidTotal(){ return history.reduce((x,h)=>x+(+h.a||0),0); }
+
+function header(title){
+  return `<div class="dh"><h3 id="cartTitle">${title}</h3><button class="x" data-close aria-label="${t("close")}">×</button></div>`;
+}
+
 function renderCart(){
   const {n,s} = totals();
   const lines = PRODUCTS.filter(p=>cart[p.id]).map(p => `
     <div class="line"><img src="img/${p.img}" alt="">
       <div class="n">${p[lang].n}<small>${p[lang].s} · ${eur(p.price)}</small></div>
       ${qtyHtml(p)}<div class="s">${eur(p.price*cart[p.id])}</div></div>`).join("");
+  const already = history.length ? `<p class="paidinfo">✅ ${t("alreadyPaid").replace("{t}",eur(paidTotal()))}</p>` : "";
   document.getElementById("cartBody").innerHTML = `
-    <div class="dh"><h3 id="cartTitle">${t("cartTitle")}</h3><button class="x" data-close aria-label="${t("close")}">×</button></div>
-    <div class="lines">${n?lines:`<p style="color:var(--muted)">${t("empty")}</p>`}</div>
+    ${header(t("cartTitle"))}
+    <div class="lines">${n?lines:`<p style="color:var(--muted)">${t("empty")}</p>${already}`}</div>
     ${n?`<div class="dsum">
-      <div class="big"><span>${t("total")}</span><span>${eur(s)}</span></div>
-      ${PAYPAL_OK ? `<div class="opts">
-        <div class="opt"><h4>${t("cashT")}</h4>${t("cash").replace("{t}",eur(s))}</div>
-        <div class="or">${t("or")}</div>
+      <div class="big"><span>${t("balance")}</span><span>${eur(s)}</span></div>
+      ${already}
+      <div class="opts">
+        <div class="opt"><h4>${t("cashT")}</h4>${t("cash").replace("{t}",eur(s))}
+          <button class="cashbtn" data-cash>${t("cashBtn").replace("{t}",eur(s))}</button></div>
+        ${PAYPAL_OK ? `<div class="or">${t("or")}</div>
         <div class="opt"><h4>${t("ppT")}</h4>${t("pp")}
           <a class="pp" href="${paypalUrl(s)}" target="_blank" rel="noopener noreferrer">${t("ppBtn").replace("{t}",eur(s))}</a>
-          <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:4px">🔒 ${t("ppNote")}</div></div>
-      </div>` : `<div class="instr">${t("instr").replace("{t}",eur(s))}</div>`}
-      <button class="done" data-paid>${t("done")}</button></div>`:""}`;
+          <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:4px">🔒 ${t("ppNote")}</div></div>` : ""}
+      </div></div>`:""}`;
+}
+
+function openDrawer(){ const d=document.getElementById("cart"); if(!d.open) d.showModal(); }
+
+function confirmScreen(kind, amount){
+  const q = kind==="cash" ? t("cashConfirm") : t("ppConfirm");
+  document.getElementById("cartBody").innerHTML = `
+    ${header(kind==="cash" ? t("cashT") : t("ppT"))}
+    <div class="thanks">
+      <div class="big" style="justify-content:center;margin-bottom:10px"><span>${eur(amount)}</span></div>
+      <p>${q.replace("{t}","<b>"+eur(amount)+"</b>")}</p>
+      <button class="done" data-confirm="${kind}">${kind==="cash" ? t("yesPaid") : t("ppYes")}</button>
+      <button class="ghost" data-cancel="${kind}">${kind==="cash" ? t("cancel") : t("ppNo")}</button>
+    </div>`;
+  openDrawer();
+}
+
+// Retire du panier les articles réglés ; ceux ajoutés après restent dus.
+function settle(snapshot, amount, method){
+  for(const [id,q] of Object.entries(snapshot)){
+    cart[id] = (cart[id]||0) - q; if(cart[id] <= 0) delete cart[id];
+  }
+  history.push({a:amount, m:method, d:Date.now()});
+  store.set("es_cart", cart); store.set("es_paid", history);
+  pending = null; store.set("es_pending", null);
+  renderCatalog(); renderBar();
+  const {s} = totals();
+  document.getElementById("cartBody").innerHTML = `<div class="thanks"><div class="logo">${t("thanks")}</div>
+    <p>${t("paidMsg").replace("{t}",eur(amount)).replace("{m}",method==="cash"?t("mCash"):t("mPP"))}</p>
+    <div class="big" style="margin:10px 0 16px"><span>${t("balance")}</span><span>${eur(s)}</span></div>
+    <p>${t("thanksText")}</p><button class="done" data-close>${t("close")}</button></div>`;
+}
+
+function checkPending(){
+  if(pending && pending.c && Object.keys(cart).length) confirmScreen("paypal", pending.a);
 }
 
 function update(id){
@@ -176,19 +229,28 @@ function update(id){
 }
 
 document.addEventListener("click", e => {
+  if(e.target.closest("a.pp")){
+    const {s} = totals();
+    pending = {a:s, c:{...cart}}; store.set("es_pending", pending);
+    setTimeout(()=>confirmScreen("paypal", s), 400);
+    return;
+  }
   const el = e.target.closest("button"); if(!el) return;
   if(el.dataset.inc){cart[el.dataset.inc]=(cart[el.dataset.inc]||0)+1; update(el.dataset.inc)}
   else if(el.dataset.dec){const id=el.dataset.dec; cart[id]--; if(cart[id]<=0) delete cart[id]; update(id)}
-  else if(el.dataset.lang){lang=el.dataset.lang; store.set("es_lang",lang); renderAll()}
+  else if(el.dataset.lang){lang=el.dataset.lang; store.set("es_lang",lang); renderAll(); if(document.getElementById("cart").open) renderCart()}
   else if(el.dataset.f){filter=el.dataset.f; renderStatic(); renderCatalog()}
-  else if(el.id==="openCart"){renderCart(); document.getElementById("cart").showModal()}
+  else if(el.id==="openCart"){ if(pending && pending.c) checkPending(); else { renderCart(); openDrawer(); } }
   else if("close" in el.dataset){document.getElementById("cart").close()}
-  else if("paid" in el.dataset){
-    cart={}; store.set("es_cart",cart); renderCatalog(); renderBar();
-    document.getElementById("cartBody").innerHTML = `<div class="thanks"><div class="logo">${t("thanks")}</div><p>${t("thanksText")}</p><button class="done" data-close>${t("close")}</button></div>`;
-  }
+  else if("cash" in el.dataset){ confirmScreen("cash", totals().s) }
+  else if(el.dataset.confirm==="cash"){ settle({...cart}, totals().s, "cash") }
+  else if(el.dataset.confirm==="paypal" && pending){ settle(pending.c, pending.a, "paypal") }
+  else if(el.dataset.cancel==="cash"){ renderCart() }
+  else if(el.dataset.cancel==="paypal"){ pending=null; store.set("es_pending",null); renderCart() }
 });
 document.getElementById("cart").addEventListener("click", e => { if(e.target.id==="cart") e.target.close() });
+document.addEventListener("visibilitychange", () => { if(document.visibilityState==="visible") checkPending() });
 
 function renderAll(){renderStatic(); renderCatalog(); renderBar()}
 renderAll();
+checkPending();
