@@ -7,6 +7,13 @@ const PAYPAL_ME = "BertrandAudrey";
 // ──────────────────────────────────────────────────────────────────
 const PAYPAL_OK = /^[A-Za-z0-9]{1,20}$/.test(PAYPAL_ME);
 
+// ─── Réglage Google Sheets (suivi des ventes) ─────────────────────
+// URL de l'application Web Apps Script (https://script.google.com/macros/s/…/exec).
+// Laissez vide ("") pour ne rien envoyer.
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwNyZaqmb0GdPdP9uq-dRwe-Mxo1Bi0bVNvQEg9UYf-4hR8EM13y8dzfsHY0i2I18Aohw/exec";
+// ──────────────────────────────────────────────────────────────────
+const SHEET_OK = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(SHEET_URL);
+
 const PRODUCTS = [
   {id:1, cat:"sweet", img:"p01.jpg", price:5, brand:"Boehli",
    fr:{n:"Mini Bretzels", s:"Biscuits salés · 100 g", d:"Les authentiques mini bretzels d'Alsace, croustillants et légèrement salés, parfaits pour l'apéritif.", o:"Gundershoffen (67)"},
@@ -207,6 +214,7 @@ function settle(snapshot, amount, method){
   }
   history.push({a:amount, m:method, d:Date.now()});
   store.set("es_cart", cart); store.set("es_paid", history);
+  queueSale(snapshot, method);
   pending = null; store.set("es_pending", null);
   renderCatalog(); renderBar();
   const {s} = totals();
@@ -215,6 +223,40 @@ function settle(snapshot, amount, method){
     <div class="big" style="margin:10px 0 16px"><span>${t("balance")}</span><span>${eur(s)}</span></div>
     <p>${t("thanksText")}</p><button class="done" data-close>${t("close")}</button></div>`;
 }
+
+// ─── Envoi des ventes vers Google Sheets ──────────────────────────
+// Chaque vente reçoit un numéro unique ; elle reste en file d'attente sur le téléphone
+// jusqu'à l'envoi (utile si le Wi‑Fi coupe). La feuille ignore les doublons.
+function newId(){
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  const a = new Uint8Array(16); crypto.getRandomValues(a);
+  return [...a].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function queueSale(items, method){
+  if(!SHEET_OK) return;
+  const clean = {};
+  for(const [id,q] of Object.entries(items)) if(q>0) clean[id]=q;
+  const q = store.get("es_queue", []);
+  q.push({id:newId(), m:method, items:clean, l:lang});
+  store.set("es_queue", q);
+  flushQueue();
+}
+let flushing = false;
+async function flushQueue(){
+  if(!SHEET_OK || flushing) return;
+  flushing = true;
+  try{
+    let q = store.get("es_queue", []);
+    while(q.length){
+      const sale = q[0];
+      await fetch(SHEET_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(sale)});
+      q = store.get("es_queue", []).filter(x => x.id !== sale.id);
+      store.set("es_queue", q);
+    }
+  }catch(e){ /* hors ligne : on réessaiera plus tard */ }
+  flushing = false;
+}
+window.addEventListener("online", flushQueue);
 
 function checkPending(){
   if(pending && pending.c && Object.keys(cart).length) confirmScreen("paypal", pending.a);
@@ -254,3 +296,4 @@ document.addEventListener("visibilitychange", () => { if(document.visibilityStat
 function renderAll(){renderStatic(); renderCatalog(); renderBar()}
 renderAll();
 checkPending();
+flushQueue();
