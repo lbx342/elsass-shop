@@ -16,8 +16,8 @@ const SHEET_OK = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exe
 
 const PRODUCTS = [
   {id:1, cat:"sweet", img:"p01.jpg", price:3, brand:"Boehli",
-   fr:{n:"Mini Bretzels", s:"Biscuits salés · 100 g", d:"Les authentiques mini bretzels d'Alsace, croustillants et légèrement salés, parfaits pour l'apéritif.", o:"Gundershoffen (67)"},
-   en:{n:"Mini Pretzels", s:"Salted crackers · 100 g", d:"Authentic Alsatian mini pretzels, crunchy and lightly salted — perfect for aperitif time.", o:"Gundershoffen (67)"}},
+   fr:{n:"Bretzel brûlé", s:"Croustillant et caramélisé · 100 g", d:"Des bretzels d'Alsace croustillants et caramélisés, une gourmandise sucrée-salée irrésistible.", o:"Gundershoffen (67)"},
+   en:{n:"Caramelised Pretzels", s:"Crunchy & caramelised · 100 g", d:"Crunchy caramelised Alsatian pretzels — an irresistible sweet and salty treat.", o:"Gundershoffen (67)"}},
   {id:2, cat:"sweet", img:"p02.jpg", price:5, brand:"Boehli",
    fr:{n:"Bretzels au chocolat noir", s:"100 g", d:"De savoureux bretzels d'Alsace, croustillants, enrobés d'un délicieux chocolat noir.", o:"Gundershoffen (67)"},
    en:{n:"Dark Chocolate Pretzels", s:"100 g", d:"Crunchy Alsatian pretzels coated in delicious dark chocolate.", o:"Gundershoffen (67)"}},
@@ -46,8 +46,8 @@ const PRODUCTS = [
    fr:{n:"Coca‑Cola Goût Original", s:"0,75 L", d:"La boisson iconique et rafraîchissante, à partager en toute convivialité.", o:""},
    en:{n:"Coca‑Cola Original", s:"0.75 L", d:"The iconic refreshing soft drink, made for sharing.", o:""}},
   {id:10, cat:"drinks", img:"p10.jpg", price:6, brand:"Licorne", alc:true,
-   fr:{n:"Bière de Noël Licorne", s:"75 cl · 5,8 % vol.", d:"Bière de saison ambrée, au caractère doux et généreux, aux notes caramélisées et légèrement épicées.", o:"Saverne (67)"},
-   en:{n:"Licorne Christmas Beer", s:"75 cl · 5.8% ABV", d:"Amber seasonal beer, smooth and generous, with caramel and gently spiced notes.", o:"Saverne (67)"}},
+   fr:{n:"Bière de Noël Licorne", s:"1 L · 5,8 % vol.", d:"Bière de saison ambrée, au caractère doux et généreux, aux notes caramélisées et légèrement épicées.", o:"Saverne (67)"},
+   en:{n:"Licorne Christmas Beer", s:"1 L · 5.8% ABV", d:"Amber seasonal beer, smooth and generous, with caramel and gently spiced notes.", o:"Saverne (67)"}},
   {id:11, cat:"wine", img:"p11.jpg", price:18, brand:"Cave Becht", alc:true,
    fr:{n:"Crémant d'Alsace", s:"Vin pétillant · 37,5 cl", d:"Un Crémant d'Alsace raffiné, à la bulle fine et élégante, élaboré par la cave Becht.", o:"Dorlisheim (67)"},
    en:{n:"Crémant d'Alsace", s:"Sparkling wine · 37.5 cl", d:"A refined Crémant d'Alsace with fine, elegant bubbles, from the Becht winery.", o:"Dorlisheim (67)"}},
